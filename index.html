@@ -58,11 +58,11 @@
 <body>
   <header class="topbar">
     <div class="banner-slot">
-      <img src="assets/banner-left.png" alt="My new site" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"/>
+      <img src="/assets/banner-left.png" alt="My new site" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"/>
       <div class="ph" style="display:none;">My new site (=^･ω･^=) [assets/banner-left.png]</div>
     </div>
     <div class="logo-slot">
-      <img src="assets/logo-defras.png" alt="DEFrAS" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"/>
+      <img src="/assets/logo-defras.png" alt="DEFrAS" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"/>
       <div class="ph" style="display:none;">DEFrAS [assets/logo-defras.png]</div>
     </div>
     <nav class="top-nav">
@@ -133,29 +133,40 @@
 
   <div id="wipToast" style="display:none;position:fixed;top:132px;right:235px;background:#0a0a0a;color:#f4f4f4;border:3px solid #cf1717;padding:10px 14px;font-weight:bold;font-size:13px;z-index:90;box-shadow:4px 4px 0 #0a0a0a;"></div>
 
-  <script src="assets/arts-data.js"></script>
   <script>
-    (function renderGallery() {
+    const normPath = p => (p && !p.startsWith("/") && !p.startsWith("http")) ? "/" + p : p;
+
+    function renderGallery() {
       const data = window.DEFRAS_ARTS || {};
       const favTag = document.getElementById("favTag");
       if (favTag && Array.isArray(data.favorites) && data.favorites.length > 0) {
         favTag.textContent = "// favorites";
       }
       document.querySelectorAll(".art-grid[data-section]").forEach(grid => {
+        grid.innerHTML = "";
         const key = grid.getAttribute("data-section");
         (data[key] || []).forEach(item => {
+          const src = normPath(item.src);
+          const thumb = normPath(item.thumb);
           const card = document.createElement("div");
           card.className = "art-card";
-          card.onclick = () => openArt(item.title, item.src, item.thumb);
+          card.onclick = () => openArt(item.title, src, thumb);
           const img = document.createElement("img");
-          img.src = item.thumb || item.src;
+          img.src = thumb || src;
           img.alt = item.title;
           img.loading = "lazy";
-          img.onerror = () => { img.onerror = null; if (item.thumb) img.src = item.src; };
+          img.onerror = () => { img.onerror = null; if (thumb) img.src = src; };
           card.appendChild(img);
           grid.appendChild(card);
         });
       });
+    }
+
+    (function loadArts() {
+      const s = document.createElement("script");
+      s.src = "/assets/arts-data.js?v=" + Date.now();
+      s.onload = renderGallery;
+      document.body.appendChild(s);
     })();
 
     let wipTimer;

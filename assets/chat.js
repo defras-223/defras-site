@@ -281,7 +281,7 @@ makeMsgNode = function([id, m]) {
       ? `<button onclick="banUser('${m.uid}', 0)" title="Unban ${m.uid}" style="background:#0a0a0a;color:#4caf50;border:1px solid #4caf50;padding:0 3px;cursor:pointer;">UNBAN</button>`
       : `<span style="background:#0a0a0a;color:#eb6a28;border:1px solid #cf1717;padding:0 4px;cursor:pointer;" onclick="openMod('${m.uid}')">${m.uid}</span>
          <button onclick="banUser('${m.uid}', 15)" title="Mute 15m" style="background:#0a0a0a;color:#eb6a28;border:none;padding:0 3px;cursor:pointer;">M15</button>
-         <button onclick="banUser('${m.uid}', 5256000)" title="Permaban" style="background:#0a0a0a;color:#cf1717;border:none;padding:0 3px;cursor:pointer;">BAN</button>-->`;
+         <button onclick="banUser('${m.uid}', 5256000)" title="Permaban" style="background:#0a0a0a;color:#cf1717;border:none;padding:0 3px;cursor:pointer;">BAN</button>`;
     hdr.insertBefore(tools, hdr.lastElementChild);
   }
   return d;
@@ -378,9 +378,9 @@ setInterval(() => {
 const origBanUser = window.banUser;
 window.banUser = async (uid, mins) => {
   await origBanUser(uid, mins);
-  if (mins === 0) showWarn(`// Unbanned [${uid}]`);
-  else if (mins >= 50000000) showWarn(`// Permabanned [${uid}]`);
-  else showWarn(`// Muted [${uid}] for ${mins}m`);
+  if (mins === 0) showSpamWarn(`// Unbanned [${uid}]`);
+  else if (mins >= 50000000) showSpamWarn(`// Permabanned [${uid}]`);
+  else showSpamWarn(`// Muted [${uid}] for ${mins}m`);
 };
 
 const unbanBtn = document.createElement("button");
@@ -452,14 +452,13 @@ setInterval(() => {
         btn.className = "del-fix";
         btn.textContent = "×";
         btn.style.cssText = "margin-left:auto;background:#0a0a0a;color:#cf1717;border:none;cursor:pointer;font-weight:bold;padding:0 5px;";
-        btn.onclick = () => delMsg(found);
+        btn.onclick = () => delMsg(found[0]);
         hdr.appendChild(btn);
       }
     }
   });
 }, 700);
 
-let tw=220,cw=220,dg=0;const st=document.querySelector(".red-stripe"),rs=document.querySelector(".right-sidebar"),bb=document.querySelector(".bottom-bar");if(st&&rs&&bb){st.onmousedown=e=>{dg=1;e.preventDefault();};window.addEventListener("mousemove",e=>{if(dg)tw=Math.min(620,Math.max(220,window.innerWidth-e.clientX));});window.addEventListener("mouseup",()=>{if(dg){dg=0;if(Math.abs(tw-440)<60)tw=440;else if(tw<260)tw=220;}});(function loop(){if(window.innerWidth>850){cw+=(tw-cw)*0.15;rs.style.width=cw+"px";bb.style.right=(cw+15)+"px";}requestAnimationFrame(loop);})();}
 
 // Двухуровневая тень по высоте: длинная (28px) на фоне ПОД карточками, короткая (11px) НАД карточками
 const bgShadow = document.createElement("div");

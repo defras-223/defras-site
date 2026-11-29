@@ -1,14 +1,14 @@
 window.DEFRAS_ARTS = {
   "new": [
     {
-      "title": "Character Art #01",
-      "src": "assets/arts/new-01.png",
-      "thumb": "assets/thumbs/new-01.webp"
-    },
-    {
       "title": "Expression & Hair Sheet",
       "src": "assets/arts/new-02.png",
       "thumb": "assets/thumbs/new-02.webp"
+    },
+    {
+      "title": "Character Art #01",
+      "src": "assets/arts/new-01.png",
+      "thumb": "assets/thumbs/new-01.webp"
     },
     {
       "title": "Oversized Hoodie Asset",
