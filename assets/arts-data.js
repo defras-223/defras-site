@@ -36,6 +36,10 @@ window.DEFRAS_ARTS = {
   "favorites": [],
   "sketch": [
     {
+      "title": "Character art #02",
+      "src": "assets/arts/скеч.png"
+    },
+    {
       "title": "Wing Sketch Var. 01",
       "src": "assets/arts/sketch-wing-1.png",
       "thumb": "assets/thumbs/sketch-wing-1.webp"
