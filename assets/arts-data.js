@@ -36,6 +36,20 @@ window.DEFRAS_ARTS = {
   "favorites": [],
   "sketch": [
     {
+      "type": "video",
+      "src": "assets/media/2ca9684d0793482d99c4cc9612677704/480.mp4",
+      "thumb": "assets/media/2ca9684d0793482d99c4cc9612677704/poster.jpg",
+      "qualities": {
+        "480": "assets/media/2ca9684d0793482d99c4cc9612677704/480.mp4",
+        "1080": "assets/media/2ca9684d0793482d99c4cc9612677704/1080.mp4"
+      },
+      "original": "assets/media/2ca9684d0793482d99c4cc9612677704/original.gif",
+      "width": 2000,
+      "height": 2000,
+      "convertedFromGif": true,
+      "title": "cube"
+    },
+    {
       "title": "Character art #02",
       "src": "assets/arts/скеч.png"
     },
